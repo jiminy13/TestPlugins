@@ -1,0 +1,8 @@
+{
+  "name": "Test Repo",
+  "description": "Test repository",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/jiminy13/TestPlugins/builds/plugins.json"
+  ]
+}
