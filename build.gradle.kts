@@ -1,4 +1,5 @@
 import com.android.build.gradle.BaseExtension
+import com.android.build.gradle.LibraryExtension
 import com.lagradost.cloudstream3.gradle.CloudstreamExtension
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
@@ -38,6 +39,14 @@ subprojects {
         setRepo(System.getenv("GITHUB_REPOSITORY") ?: "user/repo")
     }
 
+    plugins.withId("com.android.library") {
+        extensions.configure<LibraryExtension> {
+            buildFeatures {
+                buildConfig = true
+            }
+        }
+    }
+
     android {
         namespace = "com.example"
 
@@ -45,6 +54,16 @@ subprojects {
             minSdk = 21
             compileSdkVersion(35)
             targetSdk = 35
+
+            val sessionCookie = (System.getenv("SIMPCITY_SESSION_COOKIE") ?: "")
+                .replace("\\", "\\\\")
+                .replace("\"", "\\\"")
+            val userCookie = (System.getenv("SIMPCITY_USER_COOKIE") ?: "")
+                .replace("\\", "\\\\")
+                .replace("\"", "\\\"")
+
+            buildConfigField("String", "SIMPCITY_SESSION_COOKIE", "\"$sessionCookie\"")
+            buildConfigField("String", "SIMPCITY_USER_COOKIE", "\"$userCookie\"")
         }
 
         compileOptions {
