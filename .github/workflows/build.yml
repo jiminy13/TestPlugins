@@ -1,4 +1,4 @@
-name: Build
+Name: Build
 
 # https://docs.github.com/en/actions/learn-github-actions/workflow-syntax-for-github-actions#concurrency
 concurrency: 
@@ -37,10 +37,10 @@ jobs:
         with:
           java-version: 17
 
-      
-        
-
       - name: Build Plugins
+        env:
+          SIMPCITY_SESSION_COOKIE: ${{ secrets.SIMPCITY_SESSION_COOKIE }}
+          SIMPCITY_USER_COOKIE: ${{ secrets.SIMPCITY_USER_COOKIE }}
         run: |
           cd $GITHUB_WORKSPACE/src
           chmod +x gradlew
